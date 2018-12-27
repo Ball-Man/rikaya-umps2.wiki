@@ -11,6 +11,15 @@ I wouldn't guess it if you didn't tell me.
 Also, comments in ISO C90 must be in the form: `/* Comment */`. The common C++ style comments `//` aren't allowed(try if you want but the compiler will kick you).  
 As a rule of thumb, always start your comment with a space and uppercase letter(as I did for my comments up here).
 
+Also, multiline comments should follow this specific style:
+```c
+/* This is a
+ * multiline comment,
+ * hope you like it
+ */
+```
+As you can probably see(if you're blind, I'm sorry) All the `*` are on the same column. Also the closing `/` is on a newline.
+
 ### Includes
 Never include something you don't need. Never include `.c` files. `.e` and `.h` files exist for this purpose. Always use the `<>` version of the include. e.g.
 ```c
