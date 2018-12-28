@@ -29,3 +29,12 @@ function | description
 `bool tape_eot(tapereg_t *tape)` | Has the given tape reached the end? (Note that `bool` is just an alias for `uint8_t`)
 `bool tape_eof(tapereg_t *tape)` | Has the given tape reached the end of a file?
 `bool tape_eob(tapereg_t *tape)` | Has the given tape reached the end of a block?
+
+## Creating a tape
+In order to READ a tape you need to POSSES a tape. Of course we're not talking about real tapes here, but virtual ones. This means you need a virtual way to create a tape. The old fashioned way would be coding your own *cartridge creation tool* which... isn't too hard actually. Tapes are basically files concatenated to each other with some padding zeroes and some control bytes. Anyway, it's probably much easier to just use someone else's tool(this sounds like lazy propaganda, I know, but that's what being a programmer is about).
+
+Chances are that with your umps2 installation, also some useful tools were installed. The tool used to create tapes is called `umps2-mkdev` and its syntax is the following:
+```
+umps2-mkdev -t cartridge_name [files]
+```
+Just running this command will create a cartridge called `cartridge_name` containing all the specified files(if no file is specified it'll just be an empty cartridge, which is sad).
