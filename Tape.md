@@ -26,7 +26,8 @@ function | description
 `uint32_t tape_rewind(tapereg_t *tape)` | Resets the specified tape(head to TS).
 `uint32_t tape_skipblock(tapereg_t *tape)` | Skips a block on the specified tape(without reading its content).
 `uint32_t tape_backblock(tapereg_t *tape)` | Skips to the previous block on the specified tape(without reading any content).
-`bool tape_eot(tapereg_t *tape)` | Has the given tape reached the end? (Note that `bool` is just an alias for `uint8_t`)
+`bool tape_ts(tapereg_t *tape)` | Is the given tape at its start? (Note that `bool` is just an alias for `uint8_t`)
+`bool tape_eot(tapereg_t *tape)` | Has the given tape reached the end?
 `bool tape_eof(tapereg_t *tape)` | Has the given tape reached the end of a file?
 `bool tape_eob(tapereg_t *tape)` | Has the given tape reached the end of a block?
 
