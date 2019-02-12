@@ -1,0 +1,54 @@
+# Lists
+Phase1 requires wide use of lists. Pcbs are arranged into queues(aka lists), trees(multiple lists) and a similar policy is applied for semaphores. Sure, we could implement some classic C-style linked lists, but this wouldn't be funny(right?). That's why we're using `linux/list.h`, a header file(coming straight out of the linux kernel) which contains inline functions and macros for list management.
+
+## Pros
+The linux kernel lists implementation have some pretty good pros:
+* **Type clear**; usually a C-style linked list should be implemented from (almost) zero each time, since it generally uses pointers to link element, and the type of the pointer is different for every new project you're working on. The linux implementation for lists uses some wizardry to work completely independently from the data type we're linking.
+* **Portable**; ok, the library comes from the linux kernel but this doesn't mean that only linux users can use it. Actually, it's very vanilla C code and would probably compile on any existing device with any C standard.
+
+## Overview
+Let's dive briefly into how this header works.
+
+### Create a list
+First of all, if you want to manage a list, you have to *create* one. The modus operandi for linking entries requires the use of a single structure called `struct list_head`(defined inside `list.h`, of course). For the purpose of this page, let's assume we want to list together a data type defined by us and called `data`. `data` contains an integer and a character.
+
+Our `data` would look like this:
+```c
+typedef struct data {
+  int value;
+  char letter;
+  struct list_head list;  /* !!! */
+} data;
+```
+
+Note how of course it contains one integer and one character(as stated before) but also one `struct list_head`. This is known as dummy element, or linker. `struct list_head` is defined in `list.h` as follows:
+```c
+struct list_head {
+  struct list_head *next;
+  struct list_head *prev;
+};
+```
+
+Of course this means that we're actually managing bidirectional lists. So, assuming we have a couple of variables of type `data`, how do we create a list from them? First of all, the first element needs to be **initialized** with the following macro:
+```c
+struct list_head head;  /* Head of the list, known as sentinel element */
+
+/* Initialize list */
+INIT_LIST_HEAD(&head);
+```
+
+The sentinel is an empty element, whose goal is to keep track of the list even if empty(otherwise we wouldn't have any way of telling when the list is actually empty).
+
+### Adding elements to the list
+We can now start adding elements to the list. Let's assume we have our `head` from the previous script. Adding elements can be achieved in a couple of ways(`list.h` has multiple functions with slightly different effects). Let's take a look at the very first one:
+```c
+data d;  /* Element we want to add to the list */
+
+/* Add element d to the list pointed by head */
+list_add(&d.list, &head);
+```
+
+Note that the functions from `list.h` always work with pointers. Also, note how in order to put an element(of type `data`) into a list we need to specify the pointer to its `list` field(which we defined to be a `struct list_head` type). This is obvious if you look at how `struct list_head` is defined. In fact, it contains to pointers to more `list_head`s. This means that if you want to add an item, you have to add its `list_head` instead of itself directly.
+
+### Scanning elements
+...
