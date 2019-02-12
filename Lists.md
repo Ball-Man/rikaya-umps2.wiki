@@ -54,4 +54,13 @@ list_add(&d.list, &head);
 Note that the functions from `list.h` always work with pointers. Also, note how in order to put an element(of type `data`) into a list we need to specify the pointer to its `list` field(which we defined to be a `struct list_head` type). This is obvious if you look at how `struct list_head` is defined. In fact, it contains to pointers to more `list_head`s. This means that if you want to add an item, you have to add its `list_head` instead of itself directly.
 
 ### Scanning elements
-...
+First of all, scanning a list through `struct list_head` is going to give you just pointers to other `struct list_head`s. So, how do you access the actual list entry(aka the `data` type element?). This is done by the macro:
+```c
+struct list_head *element;
+data *entry;
+/* ... */
+
+entry = list_entry(element, data, list);
+```
+
+`element` is the list_head element of which you want to get the actual list entry. `data` is the data type of the entry you want to get(`data` is also the struct we defined earlier). `list` is the name of the `struct list_head` element inside the `data` type(inside the `data` struct we defined, `list` is the name of the list_head element).
