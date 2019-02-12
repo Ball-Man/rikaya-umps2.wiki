@@ -3,3 +3,9 @@ Phase1 of this project is about the first layer of the six proposed by Dijkstra 
 
 ## Structure
 The project is divided in two different modules, one about the Process Control Blocks, which can take part to lists(mostly queues) and trees, and one about the semaphores, which can take part to lists(list of free semaphores and Active Semaphore List).
+
+## Conventions
+About the defined coding conventions, some naming rules may be ignored during this phase. This is due to the existence of a very detailed assignment doc which mentions specific names(that unfortunately are not conformed to our rules). I consider very important sticking to the assignment instead of being creative, so I'm officially sacrificing our conventions for the sake of the docs.
+
+## Modules
+As stated before, phase1 is structured in two main modules. The **pcb** module and the **semd** module. However, for testing purposes some modules from phase0 might be included(**terminal** is probably one of them, since testing is much easier with quick and easy terminal output).
