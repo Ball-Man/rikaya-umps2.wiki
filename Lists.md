@@ -9,6 +9,9 @@ The linux kernel lists implementation have some pretty good pros:
 ## Overview
 Let's dive briefly into how this header works.
 
+### List.h
+First of all, we're using a copy of list.h from the kernel. This helps since for different versions of the kernel sometimes things change. The files is included in the project and contains all the functions and macros needed: [list.h](https://github.com/Ball-Man/umps2-project/blob/master/phase1/H/list.h)
+
 ### Create a list
 First of all, if you want to manage a list, you have to *create* one. The modus operandi for linking entries requires the use of a single structure called `struct list_head`(defined inside `list.h`, of course). For the purpose of this page, let's assume we want to list together a data type defined by us and called `data`. `data` contains an integer and a character.
 
