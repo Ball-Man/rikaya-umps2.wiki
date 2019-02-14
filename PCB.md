@@ -37,3 +37,5 @@ Pcbs can take part to trees too. This can be seen right in the definition of `pc
 The tree structure is as follows: Every pcb has a **parent**. This is simply represented by a pointer to the parent pcb.
 
 Also, every pcb has a list of **children** and a list of **siblings**. How these are managed is interesting: The list of children of one pcb is *also* the list of siblings of its own children. This happens because when we add one pcb as child of another, we link the child's sibling list to the parent's child list(in fact, both children and siblings lists are `struct list_head` which means that we can easily link them thanks to `list.h`). This means they are basically the same list(which makes sense, since my siblings are also the children of my parent).
+
+![Structure of a tree of pcbs](http://ballman.altervista.org/umps/pcb_tree.png)
