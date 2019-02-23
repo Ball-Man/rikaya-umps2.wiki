@@ -86,3 +86,6 @@ Removing an element is quite easy. First of all you have to retrieve a pointer t
 list_del(element);  /* Element is defiend as a pointer to struct list_head */
 ```
 Note that `list_del` isn't asking for the list from which we want to remove the item. This is because `element` can easily remove itself from the list, not knowing from which one.
+
+### More
+There are a lot of other functions and macros very useful depending on your needs. However, there's no time to explain. This means you should check it out by yourself.
