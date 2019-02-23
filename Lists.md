@@ -64,3 +64,25 @@ entry = list_entry(element, data, list);
 ```
 
 `element` is the list_head element of which you want to get the actual list entry. `data` is the data type of the entry you want to get(`data` is also the struct we defined earlier). `list` is the name of the `struct list_head` element inside the `data` type(inside the `data` struct we defined, `list` is the name of the list_head element).
+
+
+But that's not all. There's also an easy way to actually scan through the list. Normally, we would set up a for or while cycle. This is fine, but `list.h` defines a macro which helps us(*a lot*):
+```c
+/* ... */
+semd_t *pos;
+
+list_for_each(pos, &head) {
+  /* ... */
+}
+
+```
+In this example `list_for_each` is a macro expanded as a special for loop, which updates pos at each iteration. `haed` is the sentinel of the list we're cycling through.
+
+In a common scenario, we would use `list_entry` to retrieve the complete data from `pos` and make whatever comparison/operation is needed(e.g. a *find* algorithm would use this mechanism).
+
+### Removing elements
+Removing an element is quite easy. First of all you have to retrieve a pointer to the `struct list_head` of the element you want to remove. This can be done in several ways depending on how the project is structured(e.g. with a `list_for_each`). Once done, removing the element can be done easily with:
+```c
+list_del(element);  /* Element is defiend as a pointer to struct list_head */
+```
+Note that `list_del` isn't asking for the list from which we want to remove the item. This is because `element` can easily remove itself from the list, not knowing from which one.
